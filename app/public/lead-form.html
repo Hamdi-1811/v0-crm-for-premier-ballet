@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premier Ballet Academy - Enrollment Form</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+      background: linear-gradient(135deg, #f99 0%, #fde8ff 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      width: 100%;
+      padding: 40px;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .required {
+      color: #f99;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #f99;
+      box-shadow: 0 0 0 3px rgba(249, 153, 153, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+
+    .hidden-fields {
+      display: none;
+    }
+
+    button {
+      width: 100%;
+      background: linear-gradient(135deg, #f99 0%, #f77 100%);
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(249, 153, 153, 0.2);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .spinner {
+      display: none;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top: 3px solid white;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      margin-right: 10px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .button-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Join Premier Ballet Academy</h1>
+    <p class="subtitle">Fill out the form below and we'll contact you within 24 hours</p>
+
+    <form id="leadForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="parentName">Parent/Guardian Name <span class="required">*</span></label>
+          <input type="text" id="parentName" name="parentName" required>
+        </div>
+        <div class="form-group">
+          <label for="childName">Child's Name <span class="required">*</span></label>
+          <input type="text" id="childName" name="childName" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="childAge">Child's Age <span class="required">*</span></label>
+          <input type="number" id="childAge" name="childAge" min="3" max="18" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">WhatsApp/Phone <span class="required">*</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="+20" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email">
+        </div>
+        <div class="form-group">
+          <label for="source">How did you hear about us?</label>
+          <select id="source" name="source">
+            <option value="">Select an option</option>
+            <option value="Google Search">Google Search</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Friend/Referral">Friend/Referral</option>
+            <option value="Local Event">Local Event</option>
+            <option value="Website">Website</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Hidden UTM fields -->
+      <div class="hidden-fields">
+        <input type="hidden" id="utmSource" name="utmSource">
+        <input type="hidden" id="utmMedium" name="utmMedium">
+        <input type="hidden" id="utmCampaign" name="utmCampaign">
+      </div>
+
+      <button type="submit">
+        <div class="button-content">
+          <span class="spinner" id="spinner"></span>
+          <span id="buttonText">Submit & Schedule Trial</span>
+        </div>
+      </button>
+    </form>
+  </div>
+
+  <script>
+    // Capture UTM parameters from URL
+    function getUrlParams() {
+      const params = new URLSearchParams(window.location.search)
+      return {
+        source: params.get('utm_source') || '',
+        medium: params.get('utm_medium') || '',
+        campaign: params.get('utm_campaign') || ''
+      }
+    }
+
+    // Set hidden UTM fields
+    const utmParams = getUrlParams()
+    document.getElementById('utmSource').value = utmParams.source
+    document.getElementById('utmMedium').value = utmParams.medium
+    document.getElementById('utmCampaign').value = utmParams.campaign
+
+    // Handle form submission
+    document.getElementById('leadForm').addEventListener('submit', async (e) => {
+      e.preventDefault()
+
+      const spinner = document.getElementById('spinner')
+      const buttonText = document.getElementById('buttonText')
+      const submitBtn = e.target.querySelector('button')
+
+      // Show loading state
+      spinner.style.display = 'inline-block'
+      buttonText.textContent = 'Submitting...'
+      submitBtn.disabled = true
+
+      const formData = {
+        parentName: document.getElementById('parentName').value,
+        childName: document.getElementById('childName').value,
+        childAge: parseInt(document.getElementById('childAge').value),
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value,
+        source: document.getElementById('source').value || 'Direct',
+        utmSource: document.getElementById('utmSource').value,
+        utmMedium: document.getElementById('utmMedium').value,
+        utmCampaign: document.getElementById('utmCampaign').value,
+      }
+
+      try {
+        const response = await fetch('/api/webhook', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData)
+        })
+
+        if (response.ok) {
+          // Show thank you page
+          document.querySelector('.container').innerHTML = `
+            <div style="text-align: center; padding: 40px 0;">
+              <div style="font-size: 48px; margin-bottom: 20px;">✨</div>
+              <h1 style="color: #333; margin-bottom: 10px;">Thank You!</h1>
+              <p style="color: #666; font-size: 16px; line-height: 1.6;">
+                We've received your inquiry for <strong>${formData.childName}</strong>.<br>
+                Our team will contact you on <strong>${formData.phone}</strong> within 24 hours.<br><br>
+                Get ready to join Premier Ballet Academy!
+              </p>
+            </div>
+          `
+        } else {
+          alert('Error submitting form. Please try again.')
+          spinner.style.display = 'none'
+          buttonText.textContent = 'Submit & Schedule Trial'
+          submitBtn.disabled = false
+        }
+      } catch (error) {
+        console.error('Error:', error)
+        alert('Error submitting form. Please try again.')
+        spinner.style.display = 'none'
+        buttonText.textContent = 'Submit & Schedule Trial'
+        submitBtn.disabled = false
+      }
+    })
+  </script>
+</body>
+</html>

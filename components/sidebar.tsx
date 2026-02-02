@@ -13,8 +13,8 @@ export function Sidebar() {
     <aside className="w-64 bg-sidebar border-r border-sidebar-border flex flex-col h-screen">
       {/* Header */}
       <div className="p-6 border-b border-sidebar-border">
-        <h1 className="text-xl font-bold text-primary">Premier Ballet</h1>
-        <p className="text-xs text-foreground/60">CRM System</p>
+        <h1 className="text-xl font-bold text-sidebar-foreground">Premier Ballet</h1>
+        <p className="text-xs text-sidebar-foreground/60">CRM System</p>
       </div>
 
       {/* Navigation */}
@@ -23,7 +23,7 @@ export function Sidebar() {
           href="/dashboard"
           className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
             isActive("/dashboard")
-              ? "bg-sidebar-accent text-sidebar-accent-foreground"
+              ? "bg-sidebar-accent text-sidebar-foreground"
               : "text-sidebar-foreground hover:bg-sidebar-accent/50"
           }`}
         >
@@ -35,7 +35,7 @@ export function Sidebar() {
           href="/leads"
           className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
             isActive("/leads")
-              ? "bg-sidebar-accent text-sidebar-accent-foreground"
+              ? "bg-sidebar-accent text-sidebar-foreground"
               : "text-sidebar-foreground hover:bg-sidebar-accent/50"
           }`}
         >
@@ -47,7 +47,7 @@ export function Sidebar() {
           href="/parents"
           className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
             isActive("/parents")
-              ? "bg-sidebar-accent text-sidebar-accent-foreground"
+              ? "bg-sidebar-accent text-sidebar-foreground"
               : "text-sidebar-foreground hover:bg-sidebar-accent/50"
           }`}
         >
@@ -59,7 +59,7 @@ export function Sidebar() {
           href="/team"
           className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
             isActive("/team")
-              ? "bg-sidebar-accent text-sidebar-accent-foreground"
+              ? "bg-sidebar-accent text-sidebar-foreground"
               : "text-sidebar-foreground hover:bg-sidebar-accent/50"
           }`}
         >
@@ -71,7 +71,7 @@ export function Sidebar() {
           href="/events"
           className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
             isActive("/events")
-              ? "bg-sidebar-accent text-sidebar-accent-foreground"
+              ? "bg-sidebar-accent text-sidebar-foreground"
               : "text-sidebar-foreground hover:bg-sidebar-accent/50"
           }`}
         >

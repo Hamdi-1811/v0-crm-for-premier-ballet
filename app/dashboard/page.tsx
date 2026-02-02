@@ -12,7 +12,7 @@ export default function Dashboard() {
   const topSources = dataStore.getTopLeadSources()
   const upcomingEvents = dataStore.getEventCounter()
 
-  const colors = ["#d4af37", "#6b9e76", "#c9a961", "#5a7d6a", "#d9b878"]
+  const colors = ["#f99", "#fbccff", "#fddcff", "#fde8ff", "#fff0ff"]
 
   return (
     <div className="flex h-screen bg-background">
@@ -22,61 +22,61 @@ export default function Dashboard() {
         <div className="p-8">
           {/* Header */}
           <div className="mb-8">
-            <h2 className="text-3xl font-bold text-primary mb-2">Dashboard</h2>
-            <p className="text-foreground/70">Welcome back! Here's your academy overview.</p>
+            <h2 className="text-3xl font-bold text-foreground mb-2">Dashboard</h2>
+            <p className="text-foreground/60">Welcome back! Here's your academy overview.</p>
           </div>
 
           {/* KPI Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            <Card className="bg-card border-border hover:border-primary/50 transition-colors">
+            <Card className="bg-card border-border">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-medium flex items-center justify-between">
-                  <span className="text-foreground/90">Leads This Week</span>
+                  <span>Leads This Week</span>
                   <Users className="w-5 h-5 text-primary" />
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-primary">{leadsThisWeek}</div>
-                <p className="text-xs text-foreground/50 mt-1">New inquiries</p>
+                <div className="text-3xl font-bold text-foreground">{leadsThisWeek}</div>
+                <p className="text-xs text-foreground/60 mt-1">New inquiries</p>
               </CardContent>
             </Card>
 
-            <Card className="bg-card border-border hover:border-primary/50 transition-colors">
+            <Card className="bg-card border-border">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-medium flex items-center justify-between">
-                  <span className="text-foreground/90">Trial Conversion</span>
+                  <span>Trial Conversion</span>
                   <TrendingUp className="w-5 h-5 text-primary" />
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-primary">{trialConversionRate}%</div>
-                <p className="text-xs text-foreground/50 mt-1">Of leads qualified</p>
+                <div className="text-3xl font-bold text-foreground">{trialConversionRate}%</div>
+                <p className="text-xs text-foreground/60 mt-1">Of leads qualified</p>
               </CardContent>
             </Card>
 
-            <Card className="bg-card border-border hover:border-primary/50 transition-colors">
+            <Card className="bg-card border-border">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-medium flex items-center justify-between">
-                  <span className="text-foreground/90">Top Lead Source</span>
+                  <span>Top Lead Source</span>
                   <CheckCircle className="w-5 h-5 text-primary" />
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-primary truncate">{topSources[0]?.source || "N/A"}</div>
-                <p className="text-xs text-foreground/50 mt-1">{topSources[0]?.count || 0} leads</p>
+                <div className="text-3xl font-bold text-foreground truncate">{topSources[0]?.source || "N/A"}</div>
+                <p className="text-xs text-foreground/60 mt-1">{topSources[0]?.count || 0} leads</p>
               </CardContent>
             </Card>
 
-            <Card className="bg-card border-border hover:border-primary/50 transition-colors">
+            <Card className="bg-card border-border">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-medium flex items-center justify-between">
-                  <span className="text-foreground/90">Upcoming Events</span>
+                  <span>Upcoming Events</span>
                   <Calendar className="w-5 h-5 text-primary" />
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-primary">{upcomingEvents}</div>
-                <p className="text-xs text-foreground/50 mt-1">In next 90 days</p>
+                <div className="text-3xl font-bold text-foreground">{upcomingEvents}</div>
+                <p className="text-xs text-foreground/60 mt-1">In next 90 days</p>
               </CardContent>
             </Card>
           </div>
@@ -85,8 +85,8 @@ export default function Dashboard() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <Card className="bg-card border-border">
               <CardHeader>
-                <CardTitle className="text-primary">Lead Sources Distribution</CardTitle>
-                <CardDescription className="text-foreground/60">Top sources for new leads</CardDescription>
+                <CardTitle className="text-foreground">Lead Sources Distribution</CardTitle>
+                <CardDescription>Top sources for new leads</CardDescription>
               </CardHeader>
               <CardContent>
                 <ResponsiveContainer width="100%" height={300}>
@@ -104,8 +104,8 @@ export default function Dashboard() {
 
             <Card className="bg-card border-border">
               <CardHeader>
-                <CardTitle className="text-primary">Lead Pipeline Overview</CardTitle>
-                <CardDescription className="text-foreground/60">Distribution across all stages</CardDescription>
+                <CardTitle className="text-foreground">Lead Pipeline Overview</CardTitle>
+                <CardDescription>Distribution across all stages</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
@@ -126,7 +126,7 @@ export default function Dashboard() {
                     )
                     .map((stage, idx) => (
                       <div key={stage.name} className="flex items-center justify-between">
-                        <span className="text-sm text-foreground/70">{stage.name}</span>
+                        <span className="text-sm text-foreground/80">{stage.name}</span>
                         <div className="flex items-center gap-2">
                           <div className="w-32 h-2 bg-muted rounded-full overflow-hidden">
                             <div
@@ -134,7 +134,7 @@ export default function Dashboard() {
                               style={{ width: `${(stage.count / dataStore.getLeads().length) * 100}%` }}
                             />
                           </div>
-                          <span className="text-sm font-semibold text-primary w-8 text-right">{stage.count}</span>
+                          <span className="text-sm font-semibold text-foreground w-8 text-right">{stage.count}</span>
                         </div>
                       </div>
                     ))}
